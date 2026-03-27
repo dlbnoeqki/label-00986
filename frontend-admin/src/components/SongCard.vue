@@ -79,16 +79,16 @@ function handleFavorite() {
 @use '@/styles/variables.scss' as *;
 
 .song-card {
-  background: $bg-card;
+  background: var(--bg-card);
   border-radius: $radius-large;
-  box-shadow: $shadow-light;
+  box-shadow: var(--shadow-light);
   overflow: hidden;
   cursor: pointer;
-  transition: $transition-base;
+  transition: $transition-base, background-color 0.3s ease, box-shadow 0.3s ease;
   
   &:hover {
     transform: translateY(-4px);
-    box-shadow: $shadow-dark;
+    box-shadow: var(--shadow-dark);
     
     .play-overlay {
       opacity: 1;
@@ -197,14 +197,16 @@ function handleFavorite() {
   .title {
     font-size: $font-size-base;
     font-weight: 500;
-    color: $text-primary;
+    color: var(--text-primary);
     margin-bottom: $spacing-xs;
+    transition: color 0.3s ease;
   }
   
   .artist {
     font-size: $font-size-sm;
-    color: $text-secondary;
+    color: var(--text-secondary);
     margin-bottom: $spacing-sm;
+    transition: color 0.3s ease;
   }
   
   .meta {
@@ -214,14 +216,16 @@ function handleFavorite() {
     
     .album {
       font-size: $font-size-xs;
-      color: $text-placeholder;
+      color: var(--text-placeholder);
       flex: 1;
       margin-right: $spacing-sm;
+      transition: color 0.3s ease;
     }
     
     .duration {
       font-size: $font-size-xs;
-      color: $text-secondary;
+      color: var(--text-secondary);
+      transition: color 0.3s ease;
     }
   }
 }

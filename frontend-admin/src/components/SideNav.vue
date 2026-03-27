@@ -25,6 +25,15 @@
       </el-menu-item>
     </el-menu>
 
+    <div class="theme-toggle">
+      <el-button 
+        :icon="themeStore.isDark ? Sun : Moon" 
+        @click="themeStore.toggleTheme()"
+        circle
+        size="small"
+      />
+    </div>
+
     <div class="user-section">
       <template v-if="userStore.isLoggedIn">
         <el-dropdown trigger="click" @command="handleCommand">
@@ -56,11 +65,14 @@
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
+import { Sun, Moon } from '@element-plus/icons-vue'
 import { useUserStore } from '@/stores/user'
+import { useThemeStore } from '@/stores/theme'
 
 const route = useRoute()
 const router = useRouter()
 const userStore = useUserStore()
+const themeStore = useThemeStore()
 
 const activeMenu = computed(() => route.path)
 
@@ -79,11 +91,12 @@ function handleCommand(command: string) {
 .side-nav {
   width: 220px;
   height: 100%;
-  background: $bg-card;
-  border-right: 1px solid $border-light;
+  background: var(--bg-card);
+  border-right: 1px solid var(--border-light);
   display: flex;
   flex-direction: column;
-  box-shadow: $shadow-light;
+  box-shadow: var(--shadow-light);
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .logo {
@@ -91,12 +104,14 @@ function handleCommand(command: string) {
   align-items: center;
   gap: $spacing-sm;
   padding: $spacing-lg $spacing-md;
-  border-bottom: 1px solid $border-light;
+  border-bottom: 1px solid var(--border-light);
+  transition: border-color 0.3s ease;
   
   .logo-text {
     font-size: $font-size-lg;
     font-weight: 600;
-    color: $text-primary;
+    color: var(--text-primary);
+    transition: color 0.3s ease;
   }
 }
 
@@ -110,7 +125,7 @@ function handleCommand(command: string) {
     border-radius: $radius-base;
     
     &:hover {
-      background: $bg-hover;
+      background: var(--bg-hover);
     }
     
     &.is-active {
@@ -128,9 +143,18 @@ function handleCommand(command: string) {
   }
 }
 
+.theme-toggle {
+  padding: $spacing-md;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  justify-content: center;
+  transition: border-color 0.3s ease;
+}
+
 .user-section {
   padding: $spacing-md;
-  border-top: 1px solid $border-light;
+  border-top: 1px solid var(--border-light);
+  transition: border-color 0.3s ease;
   
   .user-info {
     display: flex;
@@ -142,12 +166,13 @@ function handleCommand(command: string) {
     transition: $transition-fast;
     
     &:hover {
-      background: $bg-hover;
+      background: var(--bg-hover);
     }
     
     .username {
       font-size: $font-size-sm;
-      color: $text-primary;
+      color: var(--text-primary);
+      transition: color 0.3s ease;
     }
   }
   

@@ -12,11 +12,12 @@ html, body {
   height: 100%;
   font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
   font-size: $font-size-base;
-  color: $text-primary;
-  background-color: $bg-page;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 #app {
@@ -46,10 +47,11 @@ html, body {
 
 // 通用卡片样式
 .card {
-  background: $bg-card;
+  background: var(--bg-card);
   border-radius: $radius-base;
-  box-shadow: $shadow-base;
+  box-shadow: var(--shadow-base);
   padding: $spacing-md;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 // 文字省略

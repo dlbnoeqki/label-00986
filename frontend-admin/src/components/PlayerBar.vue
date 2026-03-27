@@ -274,14 +274,15 @@ watch(() => playerStore.currentSong, () => {
   right: 0;
   bottom: 0;
   z-index: 100;
-  background: $bg-player;
+  background: var(--bg-player);
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 $spacing-lg;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid var(--border-light);
   flex-shrink: 0;
   box-sizing: border-box;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .empty-player {
@@ -290,9 +291,10 @@ watch(() => playerStore.currentSong, () => {
   align-items: center;
   justify-content: center;
   gap: $spacing-sm;
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--text-secondary);
   font-size: $font-size-sm;
   overflow: hidden;
+  transition: color 0.3s ease;
   
   .el-icon {
     display: flex;
@@ -350,13 +352,15 @@ watch(() => playerStore.currentSong, () => {
     
     .title {
       font-size: $font-size-base;
-      color: #fff;
+      color: var(--text-primary);
       margin-bottom: $spacing-xs;
+      transition: color 0.3s ease;
     }
     
     .artist {
       font-size: $font-size-xs;
-      color: rgba(255, 255, 255, 0.6);
+      color: var(--text-secondary);
+      transition: color 0.3s ease;
     }
   }
 }
@@ -376,15 +380,16 @@ watch(() => playerStore.currentSong, () => {
     gap: $spacing-sm;
     
     :deep(.el-button) {
-      background: rgba(255, 255, 255, 0.1);
+      background: var(--bg-hover);
       border: none;
-      color: #fff;
+      color: var(--text-primary);
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: background-color 0.3s ease, color 0.3s ease;
       
       &:hover {
-        background: rgba(255, 255, 255, 0.2);
+        background: var(--bg-hover);
       }
       
       .el-icon {
@@ -430,9 +435,10 @@ watch(() => playerStore.currentSong, () => {
       margin: 0 !important;
       
       :deep(.el-slider__runway) {
-        background: rgba(255, 255, 255, 0.2);
+        background: var(--bg-hover);
         height: 4px;
         margin: 0;
+        transition: background-color 0.3s ease;
       }
       
       :deep(.el-slider__bar) {
@@ -461,15 +467,16 @@ watch(() => playerStore.currentSong, () => {
   width: 160px;
   
   :deep(.el-button) {
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--bg-hover);
     border: none;
-    color: #fff;
+    color: var(--text-primary);
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: background-color 0.3s ease, color 0.3s ease;
     
     &:hover {
-      background: rgba(255, 255, 255, 0.2);
+      background: var(--bg-hover);
     }
     
     .el-icon {
@@ -508,10 +515,10 @@ watch(() => playerStore.currentSong, () => {
     padding: $spacing-sm;
     border-radius: $radius-base;
     cursor: pointer;
-    transition: $transition-fast;
+    transition: $transition-fast, background-color 0.3s ease;
     
     &:hover {
-      background: $bg-hover;
+      background: var(--bg-hover);
     }
     
     &.active {
@@ -565,18 +572,21 @@ watch(() => playerStore.currentSong, () => {
       
       .item-title {
         font-size: $font-size-sm;
-        color: $text-primary;
+        color: var(--text-primary);
+        transition: color 0.3s ease;
       }
       
       .item-artist {
         font-size: $font-size-xs;
-        color: $text-secondary;
+        color: var(--text-secondary);
+        transition: color 0.3s ease;
       }
     }
     
     .item-duration {
       font-size: $font-size-xs;
-      color: $text-secondary;
+      color: var(--text-secondary);
+      transition: color 0.3s ease;
     }
   }
 }

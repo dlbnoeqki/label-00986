@@ -34,10 +34,11 @@ function handleSearch() {
   
   :deep(.el-input__wrapper) {
     border-radius: $radius-round;
-    box-shadow: $shadow-light;
+    box-shadow: var(--shadow-light);
+    transition: box-shadow 0.3s ease;
     
     &:hover, &.is-focus {
-      box-shadow: $shadow-base;
+      box-shadow: var(--shadow-base);
     }
   }
 }
