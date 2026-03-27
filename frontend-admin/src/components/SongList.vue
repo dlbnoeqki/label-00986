@@ -116,9 +116,10 @@ function handlePlay(song: Song) {
     
     .el-table__header-wrapper {
       th {
-        background: $bg-hover;
-        color: $text-secondary;
+        background: var(--bg-hover);
+        color: var(--text-secondary);
         font-weight: 500;
+        transition: background-color 0.3s ease, color 0.3s ease;
       }
     }
     
@@ -127,7 +128,8 @@ function handlePlay(song: Song) {
       transition: $transition-fast;
       
       &:hover > td {
-        background: $bg-hover;
+        background: var(--bg-hover);
+        transition: background-color 0.3s ease;
       }
       
       &.playing-row {
@@ -136,24 +138,26 @@ function handlePlay(song: Song) {
         }
         
         .title {
-          color: $primary-color;
+          color: var(--primary-color);
         }
       }
     }
     
     td {
-      border-bottom-color: $border-light;
+      border-bottom-color: var(--border-light);
+      transition: border-color 0.3s ease;
     }
   }
 }
 
 .index-cell {
   .index {
-    color: $text-secondary;
+    color: var(--text-secondary);
     font-size: $font-size-sm;
+    transition: color 0.3s ease;
     
     &.playing {
-      color: $primary-color;
+      color: var(--primary-color);
     }
   }
   
@@ -217,13 +221,15 @@ function handlePlay(song: Song) {
     
     .title {
       font-size: $font-size-sm;
-      color: $text-primary;
+      color: var(--text-primary);
       font-weight: 500;
+      transition: color 0.3s ease;
     }
     
     .artist {
       font-size: $font-size-xs;
-      color: $text-secondary;
+      color: var(--text-secondary);
+      transition: color 0.3s ease;
     }
   }
 }

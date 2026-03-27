@@ -20,13 +20,19 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import SideNav from '@/components/SideNav.vue'
 import PlayerBar from '@/components/PlayerBar.vue'
+import { useThemeStore } from '@/stores/theme'
 
 const route = useRoute()
 const isLoginPage = computed(() => route.path === '/login')
+const themeStore = useThemeStore()
+
+onMounted(() => {
+  themeStore.initTheme()
+})
 </script>
 
 <style lang="scss" scoped>

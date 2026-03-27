@@ -107,7 +107,8 @@ function shufflePlay() {
 .playlist-page {
   display: flex;
   height: 100%;
-  background: $bg-page;
+  background: var(--bg-page);
+  transition: background-color 0.3s ease;
 }
 
 .content {
@@ -132,7 +133,8 @@ function shufflePlay() {
     .page-title {
       font-size: $font-size-xxl;
       font-weight: 600;
-      color: $text-primary;
+      color: var(--text-primary);
+      transition: color 0.3s ease;
     }
   }
   
@@ -148,9 +150,10 @@ function shufflePlay() {
   gap: $spacing-sm;
   margin-bottom: $spacing-lg;
   padding: $spacing-md;
-  background: $bg-card;
+  background: var(--bg-card);
   border-radius: $radius-base;
-  box-shadow: $shadow-light;
+  box-shadow: var(--shadow-light);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
   
   :deep(.el-button) {
     display: flex;
@@ -172,9 +175,10 @@ function shufflePlay() {
 }
 
 .song-list-wrapper {
-  background: $bg-card;
+  background: var(--bg-card);
   border-radius: $radius-large;
-  box-shadow: $shadow-base;
+  box-shadow: var(--shadow-base);
   overflow: hidden;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 </style>

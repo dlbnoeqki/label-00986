@@ -137,7 +137,8 @@ function handleSearch(keyword: string) {
 .home-page {
   display: flex;
   height: 100%;
-  background: $bg-page;
+  background: var(--bg-page);
+  transition: background-color 0.3s ease;
 }
 
 .content {
@@ -155,7 +156,8 @@ function handleSearch(keyword: string) {
   .page-title {
     font-size: $font-size-xxl;
     font-weight: 600;
-    color: $text-primary;
+    color: var(--text-primary);
+    transition: color 0.3s ease;
   }
 }
 
@@ -171,7 +173,8 @@ function handleSearch(keyword: string) {
     .section-title {
       font-size: $font-size-lg;
       font-weight: 600;
-      color: $text-primary;
+      color: var(--text-primary);
+      transition: color 0.3s ease;
     }
   }
 }
@@ -189,10 +192,11 @@ function handleSearch(keyword: string) {
 }
 
 .ranking-card {
-  background: $bg-card;
+  background: var(--bg-card);
   border-radius: $radius-large;
-  box-shadow: $shadow-base;
+  box-shadow: var(--shadow-base);
   padding: $spacing-md;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
   
   .ranking-header {
     display: flex;
@@ -200,12 +204,14 @@ function handleSearch(keyword: string) {
     gap: $spacing-sm;
     margin-bottom: $spacing-md;
     padding-bottom: $spacing-sm;
-    border-bottom: 1px solid $border-light;
+    border-bottom: 1px solid var(--border-light);
+    transition: border-color 0.3s ease;
     
     span {
       font-size: $font-size-md;
       font-weight: 600;
-      color: $text-primary;
+      color: var(--text-primary);
+      transition: color 0.3s ease;
     }
   }
   
@@ -225,7 +231,7 @@ function handleSearch(keyword: string) {
     transition: $transition-fast;
     
     &:hover {
-      background: $bg-hover;
+      background: var(--bg-hover);
     }
     
     .rank {
@@ -234,13 +240,14 @@ function handleSearch(keyword: string) {
       display: block;
       font-size: $font-size-sm;
       font-weight: 600;
-      color: $text-secondary;
+      color: var(--text-secondary);
       flex-shrink: 0;
       line-height: 1.4;
       text-align: left;
+      transition: color 0.3s ease;
       
       &.top {
-        color: $primary-color;
+        color: var(--primary-color);
       }
     }
     
@@ -250,14 +257,16 @@ function handleSearch(keyword: string) {
       
       .title {
         font-size: $font-size-sm;
-        color: $text-primary;
+        color: var(--text-primary);
         line-height: 1.4;
         margin: 0;
         padding: 0;
+        transition: color 0.3s ease;
         
         .artist-inline {
-          color: $text-secondary;
+          color: var(--text-secondary);
           font-weight: normal;
+          transition: color 0.3s ease;
         }
       }
     }

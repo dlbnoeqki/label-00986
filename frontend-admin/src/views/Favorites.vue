@@ -82,7 +82,8 @@ function playAll() {
 .favorites-page {
   display: flex;
   height: 100%;
-  background: $bg-page;
+  background: var(--bg-page);
+  transition: background-color 0.3s ease;
 }
 
 .content {
@@ -109,35 +110,39 @@ function playAll() {
     .icon-wrapper {
       width: 80px;
       height: 80px;
-      background: $bg-card;
+      background: var(--bg-card);
       border-radius: $radius-large;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: $shadow-base;
+      box-shadow: var(--shadow-base);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
     }
     
     .info {
       .page-title {
         font-size: $font-size-xxl;
         font-weight: 600;
-        color: $text-primary;
+        color: var(--text-primary);
         margin-bottom: $spacing-xs;
+        transition: color 0.3s ease;
       }
       
       .description {
         font-size: $font-size-sm;
-        color: $text-secondary;
+        color: var(--text-secondary);
+        transition: color 0.3s ease;
       }
     }
   }
 }
 
 .favorites-content {
-  background: $bg-card;
+  background: var(--bg-card);
   border-radius: $radius-large;
-  box-shadow: $shadow-base;
+  box-shadow: var(--shadow-base);
   overflow: hidden;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .empty-state {
@@ -145,9 +150,10 @@ function playAll() {
   align-items: center;
   justify-content: center;
   min-height: 400px;
-  background: $bg-card;
+  background: var(--bg-card);
   border-radius: $radius-large;
-  box-shadow: $shadow-base;
+  box-shadow: var(--shadow-base);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .login-prompt {
@@ -155,8 +161,9 @@ function playAll() {
   align-items: center;
   justify-content: center;
   min-height: calc(100vh - 200px);
-  background: $bg-card;
+  background: var(--bg-card);
   border-radius: $radius-large;
-  box-shadow: $shadow-base;
+  box-shadow: var(--shadow-base);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 </style>

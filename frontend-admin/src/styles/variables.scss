@@ -19,6 +19,7 @@ $bg-card: #ffffff;
 $bg-hover: #f5f7fa;
 $bg-dark: #1a1a2e;
 $bg-player: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+$dark-bg-player: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
 
 // 边框
 $border-color: #DCDFE6;
@@ -28,6 +29,53 @@ $border-light: #E4E7ED;
 $shadow-base: 0 2px 12px rgba(0, 0, 0, 0.1);
 $shadow-light: 0 2px 8px rgba(0, 0, 0, 0.06);
 $shadow-dark: 0 4px 16px rgba(0, 0, 0, 0.15);
+
+// 暗黑模式颜色定义
+$dark-text-primary: #ffffff;
+$dark-text-regular: #e5e7eb;
+$dark-text-secondary: #9ca3af;
+$dark-text-placeholder: #6b7280;
+$dark-bg-page: #1a1a2e;
+$dark-bg-card: #16213e;
+$dark-bg-hover: rgba(255, 255, 255, 0.08);
+$dark-border-color: #374151;
+$dark-border-light: #4b5563;
+$dark-shadow-base: 0 2px 12px rgba(0, 0, 0, 0.3);
+$dark-shadow-light: 0 2px 8px rgba(0, 0, 0, 0.2);
+$dark-shadow-dark: 0 4px 16px rgba(0, 0, 0, 0.4);
+
+// CSS变量定义，用于主题切换
+:root {
+  --text-primary: #{$text-primary};
+  --text-regular: #{$text-regular};
+  --text-secondary: #{$text-secondary};
+  --text-placeholder: #{$text-placeholder};
+  --bg-page: #{$bg-page};
+  --bg-card: #{$bg-card};
+  --bg-hover: #{$bg-hover};
+  --bg-player: #{$bg-player};
+  --border-color: #{$border-color};
+  --border-light: #{$border-light};
+  --shadow-base: #{$shadow-base};
+  --shadow-light: #{$shadow-light};
+  --shadow-dark: #{$shadow-dark};
+}
+
+html.dark {
+  --text-primary: #{$dark-text-primary};
+  --text-regular: #{$dark-text-regular};
+  --text-secondary: #{$dark-text-secondary};
+  --text-placeholder: #{$dark-text-placeholder};
+  --bg-page: #{$dark-bg-page};
+  --bg-card: #{$dark-bg-card};
+  --bg-hover: #{$dark-bg-hover};
+  --bg-player: #{$dark-bg-player};
+  --border-color: #{$dark-border-color};
+  --border-light: #{$dark-border-light};
+  --shadow-base: #{$dark-shadow-base};
+  --shadow-light: #{$dark-shadow-light};
+  --shadow-dark: #{$dark-shadow-dark};
+}
 
 // 圆角
 $radius-small: 4px;
